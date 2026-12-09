@@ -8,7 +8,22 @@
 > [!WARNING]
 > **Under construction.** If you're here to judge unfinished code instead of appreciating the cozy pastel-goth forensics vibe, kindly close the tab. I have a life.
 
-**Digital Forensics & File Analysis** for Windows 11 — combining a strictly read-only **C++23 forensic backend** (`meowsec.exe`) with the **MeowSec 98 Desktop App** (Electron + React + TypeScript, Pastel Day Mode &amp; Starlight Night Mode, retro-98 audio &amp; click SFX, and live Windows RAM inspection).
+## About MeowSec 98
+
+**MeowSec 98** is a standalone **Windows 11 Digital Forensics & File Analysis Desktop App** wrapped in a nostalgic, cozy pastel-goth **Retro 98 OS** aesthetic — powered by a strictly **read-only C++23 forensic engine**.
+
+Whether you are triaging suspicious files, checking extension mismatches, carving embedded artifacts, inspecting PE headers, verifying hash-chained evidence manifests, or inspecting live running Windows processes in RAM, MeowSec lets you investigate safely **without ever modifying, executing, or extracting** the files you inspect.
+
+### Key Highlights
+- **Standalone Windows Desktop App (`MeowSec.exe`)** — runs natively in its own window with multi-drive file browsing (`C:\`, `D:\`, `E:\`…), native Windows file dialogs, and zero browser tabs.
+- **Cozy Pastel Day Mode & Starlight Night Mode** — switch themes anytime with one click (`Day` / `Night`), complete with retro-98 CRT charts, `Ctrl+K` quick command palette, cozy pastel music-box BGM, and tactile click SFX.
+- **Live RAM Inspector (`LIVE_RAM.EXE` / `meowsec ram`)** — read-only live host memory telemetry, top memory consumers chart, searchable active process table, loaded DLL module viewer, and committed virtual memory region inspection.
+- **Deep Binary Analysis** — searchable **Strings** block/table explorer with match highlighting, interactive **Shannon Entropy** CRT profile graph + 32-bin histogram + per-block breakdown, **PE Structure** parser, and bounded **File Carver**.
+- **Forensic Integrity Suite** — Evidence Manifests, SHA-256 hash-chained **Chain of Custody**, tamper detection, and NTFS **MACB Timelines**, plus a built-in **Demo Case (M17)** with 9 harmless synthetic fixtures so you can try every tool immediately.
+
+### Tech Stack
+- **Forensic Core:** C++23 (MSVC x64, CMake, vcpkg), Win32 Toolhelp / PSAPI / VirtualQueryEx, SQLite3, YARA, libarchive, QPDF, Exiv2, MediaInfoLib
+- **Desktop App & Bridge:** Electron, React 19, TypeScript, Tailwind CSS v4, Node.js read-only bridge, Web Audio API
 
 > A finding is an **indicator that requires verification**. A finding never
 > proves that a file is malicious, and the absence of findings never proves
