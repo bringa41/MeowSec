@@ -29,14 +29,23 @@
 
 ---
 
-## Running the Desktop App (`MeowSec 98`)
+## Install MeowSec 98 as a Windows PC App
 
-```powershell
-cd ui
-npm install
-npm start                # launches the standalone Electron Desktop App
-npm run desktop:package  # packages standalone MeowSec.exe for Windows x64
-```
+MeowSec 98 runs as a **standalone Windows Desktop Application (`MeowSec.exe`)** — not a web page.
+
+### Option 1 — 1-Click Download (No Node.js Needed)
+1. Open the [**Releases**](https://github.com/bringa41/MeowSec/releases) page and download **`MeowSec-98-Windows-x64.zip`**.
+2. Extract the folder and double-click **`MeowSec.exe`**.
+
+### Option 2 — Install from GitHub Source (1-Click Batch Installer)
+1. Clone or download this repository:
+   ```powershell
+   git clone https://github.com/bringa41/MeowSec.git
+   cd MeowSec
+   ```
+2. Double-click **`Install-MeowSec-App.bat`** — it builds **`MeowSec.exe`**, creates a **MeowSec 98** icon on your **Desktop** and **Start Menu**, and launches the standalone Desktop App automatically.
+
+*(Or run manually inside `ui/`: `npm install && npm run desktop:package`)*
 
 ---
 

@@ -6,9 +6,9 @@ import { packager } from '@electron/packager';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const UI_ROOT = path.resolve(__dirname, '..');
-const OUTER_ROOT = path.resolve(UI_ROOT, '..', '..');
+const REPO_ROOT = path.resolve(UI_ROOT, '..');
 const OUT_DIR = path.join(UI_ROOT, 'release');
-const FINAL_APP_DIR = path.join(OUTER_ROOT, 'MeowSec-App');
+const FINAL_APP_DIR = path.join(REPO_ROOT, 'MeowSec-App');
 const ICON_PATH = path.join(UI_ROOT, 'electron', 'icon.ico');
 
 // Verify dist/ exists
