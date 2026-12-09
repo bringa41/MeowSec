@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.1",
+  "tool": {
+    "name": "MeowSec",
+    "version": "0.1.0",
+    "tagline": "Investigating suspicious files, one meow at a time."
+  },
+  "generated_at": "<normalised>",
+  "command": {
+    "name": "analyze",
+    "arguments": [
+      "C:\\Evidence\\sample.jpg"
+    ]
+  },
+  "target": {
+    "path": "C:\\Evidence\\sample.jpg",
+    "type": "file"
+  },
+  "dependencies": [
+    {
+      "name": "exiftool",
+      "available": false,
+      "path": "",
+      "version": "",
+      "purpose": "Metadata extraction",
+      "message": "ExifTool was not found in PATH."
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "results": [
+    {
+      "path": "C:\\Evidence\\sample.jpg",
+      "name": "sample.jpg",
+      "extension": "jpg",
+      "size_bytes": 1234,
+      "timestamps": {
+        "created_utc": "2023-11-14T22:13:20Z",
+        "modified_utc": "2023-11-14T22:13:20Z",
+        "accessed_utc": "2023-11-14T22:13:20Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": true,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": false,
+        "directory": false,
+        "list": [
+          "read-only",
+          "archive"
+        ]
+      },
+      "owner": "CONTOSO\\analyst",
+      "alternate_data_streams": [
+        "Zone.Identifier"
+      ],
+      "type": {
+        "id": "png",
+        "description": "PNG image",
+        "mime": "image/png",
+        "source": "magic",
+        "confidence": "high",
+        "magic_offset": 0,
+        "magic_hex": "89504E470D0A1A0A"
+      },
+      "extension_mismatch": {
+        "mismatched": true,
+        "declared_extension": "jpg",
+        "declared_type": "extension 'jpg' normally implies jpeg",
+        "detected_type_id": "png",
+        "detected_type": "PNG image",
+        "explanation": "The file extension declares 'jpg' but the content matches PNG."
+      },
+      "hashes": {
+        "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "md5": "0123456789abcdef0123456789abcdef",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {
+          "Image.Format": "PNG"
+        },
+        "notes": [
+          "unit test fixture"
+        ]
+      },
+      "format_extraction": {
+        "status": "ok",
+        "engine": "libarchive",
+        "engine_version": "3.8.5",
+        "result": {
+          "archive_format": "ZIP 2.0 (deflation)",
+          "entry_count": 2
+        },
+        "errors": [],
+        "notes": [
+          "the entries were listed, nothing was extracted"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "MS-EXT-001",
+          "rule_name": "Extension does not match file content",
+          "severity": "high",
+          "category": "extension-mismatch",
+          "description": "The declared file extension does not match the detected file signature.",
+          "evidence": "extension='jpg', detected='PNG image' (png)",
+          "rationale": "Renaming a payload to a trusted extension is a known masquerading technique.",
+          "source": "heuristic"
+        }
+      ],
+      "verdict": "highly-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 0
+    }
+  ],
+  "summary": {
+    "files_analyzed": 1,
+    "files_failed": 0,
+    "files_partial": 0,
+    "total_bytes": 1234,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "suspicious_files": 1,
+    "verdict": "suspicious",
+    "duplicates": {
+      "groups": 0,
+      "duplicate_files": 0,
+      "redundant_bytes": 0
+    }
+  },
+  "disclaimer": {
+    "statement": "Findings are indicators that require human verification. A finding does not prove that a file is malicious, and the absence of findings does not prove that a file is safe."
+  }
+}

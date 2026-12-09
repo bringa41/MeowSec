@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: 'Silkscreen', 'Courier New', monospace;
+    --font-display: 'Quicksand', system-ui, sans-serif;
+    --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f2e5f7;
+    color: #321942;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .font-pixel {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cute chunky retro scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eddbf5;
+  border-left: 1.5px solid #b894cf;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e69cc6;
+  border: 1.5px solid #4e2d66;
+  box-shadow: inset 1px 1px 0 #ffe6f3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d883b8;
+}
+
+/* Cozy 90s pastel lavender-blush checkered wallpaper (Day Mode) */
+.forensic-canvas {
+  background-color: #f3e6f8;
+  background-image:
+    linear-gradient(45deg, rgba(244, 165, 208, 0.14) 25%, transparent 25%, transparent 75%, rgba(244, 165, 208, 0.14) 75%, rgba(244, 165, 208, 0.14)),
+    linear-gradient(45deg, rgba(244, 165, 208, 0.14) 25%, transparent 25%, transparent 75%, rgba(244, 165, 208, 0.14) 75%, rgba(244, 165, 208, 0.14));
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Classic 90s Retro Window Surface */
+.glass-panel {
+  background: #fff9fd;
+  border: 2px solid #4e2d66;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #e5ccf2,
+    4px 4px 0 rgba(78, 45, 102, 0.32);
+}
+
+.glass-panel-interactive {
+  background: #fff9fd;
+  border: 2px solid #4e2d66;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #e5ccf2,
+    4px 4px 0 rgba(78, 45, 102, 0.34);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.glass-panel-interactive:hover {
+  transform: translate(-2px, -2px);
+  background: #fff4fb;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #f4c2e1,
+    6px 6px 0 rgba(78, 45, 102, 0.44);
+}
+
+.glass-panel-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0 #e5ccf2,
+    1px 1px 0 rgba(78, 45, 102, 0.35);
+}
+
+/* Classic Retro 98 Window Title Bars */
+.retro-titlebar,
+.retro-bar-pink {
+  background: linear-gradient(90deg, #f8a1cf 0%, #e4a8f7 55%, #c5b4ff 100%);
+  border-bottom: 2px solid #4e2d66;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.retro-bar-lavender {
+  background: linear-gradient(90deg, #d3b3ff 0%, #e7b8ff 55%, #f9b4d7 100%);
+}
+
+.retro-bar-mint {
+  background: linear-gradient(90deg, #b4f2d8 0%, #d7c6ff 55%, #f8b3d8 100%);
+}
+
+.retro-bar-title {
+  color: #34164a;
+}
+
+.retro-bar-tag {
+  border-color: rgba(78, 45, 102, 0.5);
+  background: rgba(255, 247, 252, 0.85);
+  color: #5a3175;
+}
+
+.retro-win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: #fff5fb;
+  border: 1.5px solid #4e2d66;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d5b8e8;
+  color: #4e2d66;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Recessed Retro Inset Field */
+.well-recessed {
+  background-color: #f9effa;
+  border: 1.5px solid #7d5799;
+  box-shadow:
+    inset 2px 2px 0 rgba(114, 74, 145, 0.16),
+    inset -1.5px -1.5px 0 #ffffff;
+}
+
+/* Cozy Retro Berry-CRT Terminal/Chart Well */
+.retro-crt {
+  background-color: #261438;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  border: 2px solid #4e2d66;
+  box-shadow: inset 2px 2px 0 rgba(12, 4, 22, 0.65);
+  color: #ffe6f5;
+}
+
+/* Tactile 3D Cute Retro Primary Button */
+.btn-primary-glow {
+  background: linear-gradient(180deg, #ffb6dc 0%, #f48cc5 55%, #df98f5 100%);
+  color: #2f1242;
+  border: 2px solid #4e2d66;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.72),
+    inset -2px -2px 0 rgba(124, 58, 138, 0.25),
+    3px 3px 0 #4e2d66;
+  transition: transform 110ms ease, box-shadow 110ms ease, filter 110ms ease;
+}
+
+.btn-primary-glow:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(124, 58, 138, 0.25),
+    4px 4px 0 #4e2d66;
+}
+
+.btn-primary-glow:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(124, 58, 138, 0.3),
+    0px 0px 0 #4e2d66;
+}
+
+/* ============================================================================
+   COZY STARLIGHT NIGHT MODE (Retro-98 Midnight Plum + Soft Pink/Lavender)
+   ============================================================================ */
+html.night-mode,
+html.night-mode body {
+  background-color: #12091f;
+  color: #f6eaff;
+}
+
+html.night-mode ::-webkit-scrollbar-track {
+  background: #170d26;
+  border-left-color: #462a66;
+}
+
+html.night-mode ::-webkit-scrollbar-thumb {
+  background: #9f5ca8;
+  border-color: #e9a8d8;
+  box-shadow: inset 1px 1px 0 #d896e0;
+}
+
+html.night-mode .forensic-canvas {
+  background-color: #130a21;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(244, 114, 182, 0.16), transparent 65%),
+    linear-gradient(45deg, rgba(192, 132, 252, 0.08) 25%, transparent 25%, transparent 75%, rgba(192, 132, 252, 0.08) 75%, rgba(192, 132, 252, 0.08)),
+    linear-gradient(45deg, rgba(192, 132, 252, 0.08) 25%, transparent 25%, transparent 75%, rgba(192, 132, 252, 0.08) 75%, rgba(192, 132, 252, 0.08));
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-position: 0 0, 0 0, 14px 14px;
+}
+
+html.night-mode .glass-panel {
+  background: #1f1333;
+  border-color: #9e6ec9;
+  box-shadow:
+    inset 2px 2px 0 rgba(235, 206, 255, 0.14),
+    inset -2px -2px 0 rgba(10, 4, 20, 0.55),
+    4px 4px 0 #090412;
+}
+
+html.night-mode .glass-panel-interactive {
+  background: #1f1333;
+  border-color: #9e6ec9;
+  box-shadow:
+    inset 2px 2px 0 rgba(235, 206, 255, 0.14),
+    inset -2px -2px 0 rgba(10, 4, 20, 0.55),
+    4px 4px 0 #090412;
+}
+
+html.night-mode .glass-panel-interactive:hover {
+  background: #271840;
+  border-color: #f497cb;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 214, 238, 0.2),
+    inset -2px -2px 0 rgba(10, 4, 20, 0.55),
+    6px 6px 0 #090412;
+}
+
+html.night-mode .retro-titlebar,
+html.night-mode .retro-bar-pink {
+  background: linear-gradient(90deg, #6b2963 0%, #5b2d7a 55%, #412b73 100%);
+  border-bottom-color: #9e6ec9;
+  box-shadow: inset 0 1.5px 0 rgba(255, 204, 234, 0.3);
+}
+
+html.night-mode .retro-bar-lavender {
+  background: linear-gradient(90deg, #4b2a78 0%, #643085 55%, #75306c 100%);
+  border-bottom-color: #9e6ec9;
+}
+
+html.night-mode .retro-bar-mint {
+  background: linear-gradient(90deg, #215249 0%, #443173 55%, #6e2d67 100%);
+  border-bottom-color: #9e6ec9;
+}
+
+html.night-mode .retro-bar-title {
+  color: #ffe8f6;
+}
+
+html.night-mode .retro-bar-tag {
+  border-color: rgba(249, 168, 212, 0.45);
+  background: rgba(20, 10, 34, 0.72);
+  color: #ffd1ea;
+}
+
+html.night-mode .retro-win-btn {
+  background: #2f1c4d;
+  border-color: #c595eb;
+  box-shadow: inset 1px 1px 0 rgba(255, 224, 245, 0.2), inset -1px -1px 0 #120821;
+  color: #ffd9ee;
+}
+
+html.night-mode .well-recessed {
+  background-color: #150c24;
+  border-color: #6b4791;
+  box-shadow:
+    inset 2px 2px 0 rgba(6, 2, 14, 0.65),
+    inset -1px -1px 0 rgba(216, 180, 254, 0.1);
+}
+
+html.night-mode .retro-crt {
+  background-color: #0e0619;
+  border-color: #9e6ec9;
+}
+
+html.night-mode .btn-primary-glow {
+  background: linear-gradient(180deg, #f9a8d4 0%, #e879b9 55%, #c084fc 100%);
+  color: #1f092d;
+  border-color: #ffd1ea;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.55),
+    3px 3px 0 #090412;
+}
+
+/* Night mode clean remapping for sidebar, topbar, tables, inputs & badges */
+html.night-mode aside,
+html.night-mode aside > div > div,
+html.night-mode .bg-\[\#fdf4fb\] {
+  background-color: #190e2b !important;
+  color: #f6eaff !important;
+}
+
+html.night-mode header {
+  background-color: rgba(24, 14, 41, 0.94) !important;
+  border-bottom-color: #8b5db5 !important;
+}
+
+html.night-mode .bg-\[\#f3e6f8\],
+html.night-mode .bg-\[\#f4e7f9\],
+html.night-mode .bg-\[\#f5e5f8\],
+html.night-mode .bg-\[\#f5e6fa\],
+html.night-mode .bg-\[\#f7e9fb\],
+html.night-mode .bg-\[\#f3e3f9\],
+html.night-mode .bg-\[\#f4e3fa\],
+html.night-mode .bg-\[\#faf0fb\] {
+  background-color: #160c26 !important;
+}
+
+html.night-mode .bg-\[\#fff9fd\],
+html.night-mode .bg-\[\#fffafe\],
+html.night-mode .bg-\[\#fff7fc\],
+html.night-mode .bg-\[\#fff8fc\],
+html.night-mode .bg-\[\#fff0fa\] {
+  background-color: #211436 !important;
+}
+
+html.night-mode [class*="bg-[#f4e4fc]"],
+html.night-mode [class*="bg-[#f7ebfc]"],
+html.night-mode [class*="bg-[#f5e6fc]"],
+html.night-mode [class*="bg-[#efe2fa]"],
+html.night-mode [class*="bg-[#f4ecf7]"],
+html.night-mode [class*="bg-[#efe3f7]"],
+html.night-mode [class*="bg-[#ede2f5]"],
+html.night-mode [class*="bg-[#dfd6ff]"],
+html.night-mode [class*="bg-[#ffe6f4]"],
+html.night-mode [class*="bg-[#ffe8f6]"],
+html.night-mode [class*="bg-[#ffe0f1]"],
+html.night-mode [class*="bg-[#ffe2f3]"],
+html.night-mode [class*="bg-[#ffe3f3]"],
+html.night-mode [class*="bg-[#ffd8ee]"],
+html.night-mode [class*="bg-[#ffd6ec]"],
+html.night-mode [class*="bg-[#ffcfe9]"],
+html.night-mode [class*="bg-[#e6d6ff]"],
+html.night-mode [class*="bg-[#e9d8ff]"],
+html.night-mode [class*="bg-[#ede0ff]"],
+html.night-mode [class*="bg-[#f4d4ff]"],
+html.night-mode [class*="bg-[#fceaf6]"],
+html.night-mode [class*="bg-[#f8edfc]"],
+html.night-mode [class*="bg-[#fdf0f9]"],
+html.night-mode [class*="bg-[#f1e1f7]"] {
+  background-color: #321d52 !important;
+}
+
+html.night-mode .bg-\[\#d0f5e5\],
+html.night-mode .bg-\[\#d2f7e6\],
+html.night-mode .bg-\[\#d0f7e5\],
+html.night-mode .bg-\[\#c5f5df\],
+html.night-mode .bg-\[\#cef5e3\] {
+  background-color: #163d34 !important;
+}
+
+html.night-mode .bg-\[\#fff4d4\],
+html.night-mode .bg-\[\#fff3d6\],
+html.night-mode .bg-\[\#fff2cc\],
+html.night-mode .bg-\[\#ffedc2\],
+html.night-mode .bg-\[\#ffebc4\],
+html.night-mode .bg-\[\#ffefc2\] {
+  background-color: #423015 !important;
+}
+
+html.night-mode .bg-\[\#ffd8bf\],
+html.night-mode .bg-\[\#ffd9c2\],
+html.night-mode .bg-\[\#ffe6d6\],
+html.night-mode .bg-\[\#fff0e0\],
+html.night-mode .bg-\[\#fff4ec\] {
+  background-color: #472416 !important;
+}
+
+html.night-mode .bg-\[\#ffd4e2\],
+html.night-mode .bg-\[\#ffc7da\],
+html.night-mode .bg-\[\#ffc2d6\],
+html.night-mode .bg-\[\#ffdce8\] {
+  background-color: #4a1830 !important;
+}
+
+html.night-mode .from-\[\#ffd6ec\] {
+  --tw-gradient-from: #59265c !important;
+  --tw-gradient-to: #3a2366 !important;
+}
+
+html.night-mode .border-\[\#4e2d66\],
+html.night-mode .border-\[\#7c5699\],
+html.night-mode .border-\[\#c8a9de\],
+html.night-mode .border-\[\#d3b6e6\] {
+  border-color: #8458ad !important;
+}
+
+html.night-mode .divide-\[\#dfcaec\] > :not(:last-child),
+html.night-mode .divide-\[\#e2cdef\] > :not(:last-child) {
+  border-color: #3b2459 !important;
+}
+
+/* Crisp Night Mode Text Colors */
+html.night-mode .text-\[\#2b113d\],
+html.night-mode .text-\[\#2e1242\],
+html.night-mode .text-\[\#2f1542\],
+html.night-mode .text-\[\#321347\],
+html.night-mode .text-\[\#321942\],
+html.night-mode .text-\[\#34134a\],
+html.night-mode .text-\[\#34184a\],
+html.night-mode .text-\[\#35184a\],
+html.night-mode .text-\[\#351a48\],
+html.night-mode .text-\[\#36194d\],
+html.night-mode .text-\[\#3a1652\],
+html.night-mode .text-\[\#3a1852\],
+html.night-mode .text-\[\#3b1b52\],
+html.night-mode .text-\[\#3c1e52\] {
+  color: #faf2ff !important;
+}
+
+html.night-mode .text-\[\#432359\],
+html.night-mode .text-\[\#4a1c63\],
+html.night-mode .text-\[\#4a2063\],
+html.night-mode .text-\[\#4a2066\],
+html.night-mode .text-\[\#4a2666\],
+html.night-mode .text-\[\#4a2b66\],
+html.night-mode .text-\[\#4e2687\],
+html.night-mode .text-\[\#4e2d66\],
+html.night-mode .text-\[\#4f2e69\],
+html.night-mode .text-\[\#52326b\],
+html.night-mode .text-\[\#55326e\],
+html.night-mode .text-\[\#55366e\],
+html.night-mode .text-\[\#5a2e78\],
+html.night-mode .text-\[\#5c2c96\],
+html.night-mode .text-\[\#5e367a\],
+html.night-mode .text-\[\#5e3d78\],
+html.night-mode .text-\[\#62407c\],
+html.night-mode .text-\[\#64427d\] {
+  color: #dfd0f2 !important;
+}
+
+html.night-mode .text-\[\#6b4785\],
+html.night-mode .text-\[\#6b4985\],
+html.night-mode .text-\[\#6c4b87\],
+html.night-mode .text-\[\#6e4b8a\],
+html.night-mode .text-\[\#6f488c\],
+html.night-mode .text-\[\#6f4d8a\],
+html.night-mode .text-\[\#7a5496\],
+html.night-mode .text-\[\#7c5a99\],
+html.night-mode .text-\[\#7d5e94\],
+html.night-mode .text-\[\#8a5ba8\],
+html.night-mode .text-\[\#8a65a6\] {
+  color: #bfa5de !important;
+}
+
+html.night-mode .text-\[\#7d1f59\],
+html.night-mode .text-\[\#85215d\],
+html.night-mode .text-\[\#8c2769\],
+html.night-mode .text-\[\#942b70\],
+html.night-mode .text-\[\#962266\],
+html.night-mode .text-\[\#9c2d74\],
+html.night-mode .text-\[\#9c4282\],
+html.night-mode .text-\[\#9d3878\],
+html.night-mode .text-\[\#a82673\],
+html.night-mode .text-\[\#b32d7c\],
+html.night-mode .text-\[\#b53f8a\],
+html.night-mode .text-\[\#b83280\],
+html.night-mode .text-\[\#c2418f\] {
+  color: #ffb0dc !important;
+}
+
+html.night-mode .text-\[\#6532ab\],
+html.night-mode .text-\[\#682c9e\],
+html.night-mode .text-\[\#6d2287\],
+html.night-mode .text-\[\#6d37b8\],
+html.night-mode .text-\[\#7636b0\],
+html.night-mode .text-\[\#7a3eb5\],
+html.night-mode .text-\[\#7a4f9c\],
+html.night-mode .text-\[\#842ca1\],
+html.night-mode .text-\[\#8d30ab\] {
+  color: #d8b4fe !important;
+}
+
+html.night-mode .text-\[\#114f34\],
+html.night-mode .text-\[\#14573a\],
+html.night-mode .text-\[\#186947\],
+html.night-mode .text-\[\#1c7550\],
+html.night-mode .text-\[\#1d7851\] {
+  color: #86efca !important;
+}
+
+html.night-mode .text-\[\#6b4408\],
+html.night-mode .text-\[\#6e4609\],
+html.night-mode .text-\[\#704b0a\],
+html.night-mode .text-\[\#73420a\],
+html.night-mode .text-\[\#824c0c\] {
+  color: #fde68a !important;
+}
+
+html.night-mode .text-\[\#783810\],
+html.night-mode .text-\[\#7a340b\],
+html.night-mode .text-\[\#7d360d\],
+html.night-mode .text-\[\#943f0e\] {
+  color: #fdba74 !important;
+}
+
+html.night-mode .text-\[\#781233\],
+html.night-mode .text-\[\#781434\],
+html.night-mode .text-\[\#7a1638\],
+html.night-mode .text-\[\#8c1a40\] {
+  color: #fda4af !important;
+}
+
+html.night-mode .retro-night-toggle {
+  background-color: #362059 !important;
+  border-color: #f497cb !important;
+  color: #ffe8f6 !important;
+  box-shadow: 2px 2px 0 #090412 !important;
+}
+
+html.night-mode input,
+html.night-mode select {
+  background-color: #140b24 !important;
+  color: #f8efff !important;
+}
+
+html.night-mode tr:hover {
+  background-color: rgba(192, 132, 252, 0.12) !important;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 220ms ease-out both;
+}

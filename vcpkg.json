@@ -1,0 +1,70 @@
+{
+  "name": "meowsec",
+  "version-string": "0.1.0",
+  "description": "MeowSec - read only file forensics backend for Windows 11",
+  "homepage": "https://meowsec.invalid",
+  "license": "MIT",
+  "builtin-baseline": "aa2d37682e3318d93aef87efa7b0e88e81cd3d59",
+  "dependencies": [
+    {
+      "name": "sqlite3",
+      "version>=": "3.51.2",
+      "default-features": false,
+      "features": [
+        "json1"
+      ]
+    },
+    {
+      "name": "nlohmann-json",
+      "version>=": "3.12.0"
+    },
+    {
+      "name": "yara",
+      "version>=": "4.5.5",
+      "default-features": false
+    },
+    {
+      "name": "libmagic",
+      "version>=": "5.46",
+      "default-features": false
+    },
+    {
+      "name": "spdlog",
+      "version>=": "1.17.0",
+      "default-features": false
+    },
+    {
+      "name": "libarchive",
+      "version>=": "3.8.5",
+      "default-features": false,
+      "features": [
+        "bzip2",
+        "lz4",
+        "lzma",
+        "zstd"
+      ]
+    },
+    {
+      "name": "qpdf",
+      "version>=": "12.3.2"
+    },
+    {
+      "name": "pe-parse",
+      "version>=": "2.1.1"
+    },
+    {
+      "name": "exiv2",
+      "version>=": "0.28.9",
+      "default-features": false,
+      "features": [
+        "png",
+        "xmp"
+      ]
+    },
+    {
+      "name": "libmediainfo",
+      "version>=": "26.1",
+      "default-features": false
+    }
+  ]
+}

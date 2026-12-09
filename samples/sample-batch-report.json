@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.1",
+  "tool": {
+    "name": "MeowSec",
+    "version": "0.1.0",
+    "tagline": "Investigating suspicious files, one meow at a time."
+  },
+  "generated_at": "2026-11-30T23:01:05Z",
+  "command": {
+    "name": "batch",
+    "arguments": [
+      "samples/evidence",
+      "--output",
+      "samples/sample-batch-report.json",
+      "--quiet"
+    ]
+  },
+  "target": {
+    "path": "samples/evidence",
+    "type": "directory"
+  },
+  "dependencies": [
+    {
+      "name": "exiftool",
+      "available": false,
+      "path": "",
+      "version": "",
+      "purpose": "Metadata extraction (EXIF, XMP, document properties)",
+      "message": "ExifTool was not found in PATH. MeowSec falls back to its built-in metadata reader (PE headers and common image headers) and reports the fallback in the 'metadata.provider' field. Full EXIF/XMP extraction was NOT performed."
+    },
+    {
+      "name": "libmagic",
+      "available": true,
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\dist\\MeowSec-Release\\resources\\magic\\magic.mgc",
+      "version": "5.46",
+      "purpose": "File type identification from the content (magic database)",
+      "message": "The native file type engine (libmagic 5.46) is linked into the executable. The magic database of the installation is used; the built-in signature table is only the fallback."
+    },
+    {
+      "name": "yara",
+      "available": true,
+      "path": "linked into the executable (libyara)",
+      "version": "4.5.5",
+      "purpose": "Pattern matching against YARA rules",
+      "message": "The native YARA engine (libyara 4.5.5) is linked into the executable. The rule set is compiled once per run and reused for every file."
+    },
+    {
+      "name": "libarchive",
+      "available": true,
+      "path": "linked into the executable (libarchive)",
+      "version": "3.8.5",
+      "purpose": "Read only listing of the entries of an archive",
+      "message": "The archive engine (3.8.5) is linked into the executable. It lists the entries of an archive; it never extracts, never writes and never executes anything."
+    },
+    {
+      "name": "pe-parse",
+      "available": true,
+      "path": "linked into the executable (pe-parse)",
+      "version": "2.1.1",
+      "purpose": "Structural inspection of PE files",
+      "message": "The PE engine (pe-parse 2.1.1) is linked into the executable. It reads the structure of a PE file; it never loads, never starts and never modifies the file."
+    },
+    {
+      "name": "qpdf",
+      "available": true,
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\dist\\MeowSec-Release\\meowsec_pdf_helper.exe",
+      "version": "12.3.2",
+      "purpose": "Structural inspection of PDF documents",
+      "message": "The PDF engine is a separate helper process (meowsec_pdf_helper.exe) that was built with QPDF 12.3.2. The helper runs with a hard time limit and a limit of 64 MiB for the document; it never renders, extracts or modifies the document and never writes a copy of it."
+    },
+    {
+      "name": "sqlite",
+      "available": true,
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\dist\\MeowSec-Release\\sqlite3.dll",
+      "version": "3.51.2",
+      "purpose": "Investigation history storage",
+      "message": "SQLite is available (version 3.51.2, pinned through the vcpkg manifest); the investigation history is stored in a local SQLite database."
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "results": [
+    {
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\empty.dat",
+      "name": "empty.dat",
+      "extension": "dat",
+      "size_bytes": 0,
+      "timestamps": {
+        "created_utc": "2026-11-22T09:43:04Z",
+        "modified_utc": "2026-11-22T09:43:04Z",
+        "accessed_utc": "2026-11-22T09:43:04Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": false,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": false,
+        "directory": false,
+        "list": [
+          "archive"
+        ]
+      },
+      "owner": "",
+      "alternate_data_streams": [],
+      "type": {
+        "id": "empty",
+        "description": "empty",
+        "mime": "application/x-empty",
+        "source": "libmagic",
+        "confidence": "high",
+        "magic_hex": ""
+      },
+      "extension_mismatch": {
+        "mismatched": false,
+        "declared_extension": "dat",
+        "declared_type": "unknown extension (no expectation defined)",
+        "detected_type_id": "empty",
+        "detected_type": "empty",
+        "explanation": ""
+      },
+      "hashes": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "md5": "d41d8cd98f00b204e9800998ecf8427e",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {},
+        "notes": [
+          "ExifTool is not installed; only the built-in metadata reader was used. EXIF, XMP and document properties were NOT extracted."
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "MS-EMP-001",
+          "rule_name": "Empty file",
+          "severity": "info",
+          "category": "content",
+          "description": "The file contains no data.",
+          "evidence": "size=0 bytes",
+          "rationale": "Empty files are often placeholders, but also artefacts of interrupted downloads or wiped content.",
+          "source": "heuristic"
+        }
+      ],
+      "verdict": "not-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 1
+    },
+    {
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\invoice.pdf.exe",
+      "name": "invoice.pdf.exe",
+      "extension": "exe",
+      "size_bytes": 23,
+      "timestamps": {
+        "created_utc": "2026-11-22T09:31:59Z",
+        "modified_utc": "2026-11-22T09:43:04Z",
+        "accessed_utc": "2026-11-30T15:15:53Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": false,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": true,
+        "directory": false,
+        "list": [
+          "archive",
+          "executable-extension"
+        ]
+      },
+      "owner": "",
+      "alternate_data_streams": [],
+      "type": {
+        "id": "text",
+        "description": "ASCII text, with CRLF line terminators",
+        "mime": "text/plain",
+        "source": "libmagic",
+        "confidence": "high",
+        "magic_hex": "6861726D6C6573732064656D6F207061"
+      },
+      "extension_mismatch": {
+        "mismatched": true,
+        "declared_extension": "exe",
+        "declared_type": "extension 'exe' normally implies one of the expected types",
+        "detected_type_id": "text",
+        "detected_type": "ASCII text, with CRLF line terminators",
+        "explanation": "The file extension declares 'exe' but the file content matches the signature of ASCII text, with CRLF line terminators. Content and extension disagree, which can be an indicator of a renamed or masquerading file."
+      },
+      "hashes": {
+        "sha256": "ed713608f0b769972bdfc843866ea470351941f35fe3fa9d88a175e106e717e4",
+        "md5": "1657974b592d648ecd1ec79ae58228d4",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {},
+        "notes": [
+          "ExifTool is not installed; only the built-in metadata reader was used. EXIF, XMP and document properties were NOT extracted."
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "MS-EXT-001",
+          "rule_name": "Extension does not match file content",
+          "severity": "high",
+          "category": "extension-mismatch",
+          "description": "The declared file extension does not match the detected file signature.",
+          "evidence": "extension='exe', detected='ASCII text, with CRLF line terminators' (text) at offset 0",
+          "rationale": "Renaming a payload to a trusted extension is a common way to hide content from users and scanners. The finding records the disagreement only - it does not prove malicious intent.",
+          "source": "heuristic"
+        },
+        {
+          "rule_id": "MS-DBL-001",
+          "rule_name": "Double extension with an executable final extension",
+          "severity": "high",
+          "category": "double-extension",
+          "description": "The file name contains a second extension that hides an executable extension.",
+          "evidence": "file name 'invoice.pdf.exe' ends with 'pdf.exe'",
+          "rationale": "Users see the first extension while the operating system executes the last one. This pattern is frequently used in phishing attachments.",
+          "source": "heuristic"
+        }
+      ],
+      "verdict": "highly-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 13
+    },
+    {
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\notes.txt",
+      "name": "notes.txt",
+      "extension": "txt",
+      "size_bytes": 55,
+      "timestamps": {
+        "created_utc": "2026-11-22T09:31:59Z",
+        "modified_utc": "2026-11-22T09:43:04Z",
+        "accessed_utc": "2026-11-25T14:08:56Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": false,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": false,
+        "directory": false,
+        "list": [
+          "archive"
+        ]
+      },
+      "owner": "",
+      "alternate_data_streams": [],
+      "type": {
+        "id": "text",
+        "description": "ASCII text, with CRLF line terminators",
+        "mime": "text/plain",
+        "source": "libmagic",
+        "confidence": "high",
+        "magic_hex": "48656C6C6F204D656F775365632C2074"
+      },
+      "extension_mismatch": {
+        "mismatched": false,
+        "declared_extension": "txt",
+        "declared_type": "ASCII text, with CRLF line terminators",
+        "detected_type_id": "text",
+        "detected_type": "ASCII text, with CRLF line terminators",
+        "explanation": ""
+      },
+      "hashes": {
+        "sha256": "cb4cd1c9988242488e65d65779973b074f1d0947cce95eab2f6e4084dc081b59",
+        "md5": "3b6cdbe08565b55af704e8d251d8af8e",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {},
+        "notes": [
+          "ExifTool is not installed; only the built-in metadata reader was used. EXIF, XMP and document properties were NOT extracted."
+        ]
+      },
+      "findings": [],
+      "verdict": "not-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 2
+    },
+    {
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\photo.jpg",
+      "name": "photo.jpg",
+      "extension": "jpg",
+      "size_bytes": 46,
+      "timestamps": {
+        "created_utc": "2026-11-22T09:31:59Z",
+        "modified_utc": "2026-11-22T09:43:04Z",
+        "accessed_utc": "2026-11-30T23:01:05Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": false,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": false,
+        "directory": false,
+        "list": [
+          "archive"
+        ]
+      },
+      "owner": "",
+      "alternate_data_streams": [],
+      "type": {
+        "id": "png",
+        "description": "PNG image",
+        "mime": "image/png",
+        "source": "magic",
+        "confidence": "high",
+        "magic_offset": 0,
+        "magic_hex": "89504E470D0A1A0A6861726D6C657373"
+      },
+      "extension_mismatch": {
+        "mismatched": true,
+        "declared_extension": "jpg",
+        "declared_type": "extension 'jpg' normally implies jpeg",
+        "detected_type_id": "png",
+        "detected_type": "PNG image",
+        "explanation": "The file extension declares 'jpg' but the file content matches the signature of PNG image. Content and extension disagree, which can be an indicator of a renamed or masquerading file."
+      },
+      "hashes": {
+        "sha256": "c9eed84d863f44a157dded988ae8236d08c726683fc121e4bd598c2b799141e6",
+        "md5": "ed4ade71d22e99f64198104e956cdc8f",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {},
+        "notes": [
+          "ExifTool is not installed; only the built-in metadata reader was used. EXIF, XMP and document properties were NOT extracted."
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "MS-EXT-001",
+          "rule_name": "Extension does not match file content",
+          "severity": "high",
+          "category": "extension-mismatch",
+          "description": "The declared file extension does not match the detected file signature.",
+          "evidence": "extension='jpg', detected='PNG image' (png) at offset 0",
+          "rationale": "Renaming a payload to a trusted extension is a common way to hide content from users and scanners. The finding records the disagreement only - it does not prove malicious intent.",
+          "source": "heuristic"
+        }
+      ],
+      "verdict": "highly-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 1
+    },
+    {
+      "path": "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\sub\\notes-copy.txt",
+      "name": "notes-copy.txt",
+      "extension": "txt",
+      "size_bytes": 55,
+      "timestamps": {
+        "created_utc": "2026-11-22T09:31:59Z",
+        "modified_utc": "2026-11-22T09:43:04Z",
+        "accessed_utc": "2026-11-25T14:08:56Z"
+      },
+      "attributes": {
+        "hidden": false,
+        "read_only": false,
+        "system": false,
+        "archive": true,
+        "encrypted": false,
+        "compressed": false,
+        "reparse_point": false,
+        "offline": false,
+        "sparse": false,
+        "executable_extension": false,
+        "directory": false,
+        "list": [
+          "archive"
+        ]
+      },
+      "owner": "",
+      "alternate_data_streams": [],
+      "type": {
+        "id": "text",
+        "description": "ASCII text, with CRLF line terminators",
+        "mime": "text/plain",
+        "source": "libmagic",
+        "confidence": "high",
+        "magic_hex": "48656C6C6F204D656F775365632C2074"
+      },
+      "extension_mismatch": {
+        "mismatched": false,
+        "declared_extension": "txt",
+        "declared_type": "ASCII text, with CRLF line terminators",
+        "detected_type_id": "text",
+        "detected_type": "ASCII text, with CRLF line terminators",
+        "explanation": ""
+      },
+      "hashes": {
+        "sha256": "cb4cd1c9988242488e65d65779973b074f1d0947cce95eab2f6e4084dc081b59",
+        "md5": "3b6cdbe08565b55af704e8d251d8af8e",
+        "computed": true
+      },
+      "metadata": {
+        "provider": "builtin",
+        "extracted": true,
+        "fields": {},
+        "notes": [
+          "ExifTool is not installed; only the built-in metadata reader was used. EXIF, XMP and document properties were NOT extracted."
+        ]
+      },
+      "findings": [],
+      "verdict": "not-suspicious",
+      "status": "ok",
+      "status_message": "",
+      "duration_ms": 2
+    }
+  ],
+  "summary": {
+    "files_analyzed": 5,
+    "files_failed": 0,
+    "files_partial": 0,
+    "total_bytes": 179,
+    "findings_total": 4,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 3,
+      "medium": 0,
+      "low": 0,
+      "info": 1
+    },
+    "suspicious_files": 2,
+    "verdict": "suspicious",
+    "duplicates": {
+      "groups": 1,
+      "duplicate_files": 1,
+      "redundant_bytes": 55
+    }
+  },
+  "duplicate_groups": [
+    {
+      "sha256": "cb4cd1c9988242488e65d65779973b074f1d0947cce95eab2f6e4084dc081b59",
+      "size_bytes": 55,
+      "redundant_bytes": 55,
+      "files": [
+        "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\notes.txt",
+        "C:\\Users\\mirakle\\Desktop\\forenciq\\MeowSec\\samples\\evidence\\sub\\notes-copy.txt"
+      ]
+    }
+  ],
+  "directories_visited": 2,
+  "truncated": false,
+  "disclaimer": {
+    "statement": "Findings are indicators that require human verification. A finding does not prove that a file is malicious, and the absence of findings does not prove that a file is safe."
+  }
+}

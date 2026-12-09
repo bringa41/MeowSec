@@ -1,0 +1,43 @@
+# Build output
+build/
+build-*/
+out/
+dist/
+*.user
+*.suo
+.vs/
+CMakeUserPresets.json
+
+# vcpkg
+vcpkg_installed/
+vcpkg_installed.cmake
+packages/
+
+# Generated reports, logs, and databases
+logs/
+*.log
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+report.json
+meowsec-history.db
+
+# Editor / OS noise
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python cache of the validation scripts
+__pycache__/
+*.pyc
+
+# Desktop UI / Electron build & runtime artifacts
+node_modules/
+ui/dist/
+ui/release/
+ui/.meowsec-ui-data/
+MeowSec-App/
+*.lnk
