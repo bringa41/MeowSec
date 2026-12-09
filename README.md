@@ -1,17 +1,42 @@
-# MeowSec
+<div align="center">
+  <img src="docs/images/meowsec-icon.png" alt="MeowSec 98 Logo" width="96" />
+  <h1>MeowSec 98</h1>
+  <p><strong>Cozy Retro-Cute Digital Forensics &amp; File Analysis Desktop App + C++23 Read-Only Engine</strong></p>
+  <p><em>Investigating suspicious files, one meow at a time.</em></p>
+</div>
 
-**Digital Forensics & File Analysis** for Windows 11 — a read-only tool that
-identifies files, records their digests, inspects their structure and reports
-what it found in a structured JSON document.
-
-MeowSec is the **backend** of a file analysis application: a console program
-that a graphical front end drives through `QProcess`. The backend is
-complete and tested; the Qt 6 front end is built by a separate team and is
-not part of this repository.
+**Digital Forensics & File Analysis** for Windows 11 — combining a strictly read-only **C++23 forensic backend** (`meowsec.exe`) with the **MeowSec 98 Desktop App** (Electron + React + TypeScript, Pastel Day Mode &amp; Starlight Night Mode, retro-98 audio &amp; click SFX, and live Windows RAM inspection).
 
 > A finding is an **indicator that requires verification**. A finding never
 > proves that a file is malicious, and the absence of findings never proves
 > that a file is safe.
+
+---
+
+## Interface Preview
+
+### Pastel Day Mode — Command Center
+![MeowSec 98 Pastel Day Mode](docs/images/meowsec-day-mode.png)
+
+### Starlight Night Mode — Command Center
+![MeowSec 98 Starlight Night Mode](docs/images/meowsec-night-mode.png)
+
+### Live RAM Telemetry &amp; Process Memory Map (`LIVE_RAM.EXE`)
+![MeowSec 98 Live RAM Inspector](docs/images/meowsec-live-ram.png)
+
+### Deep Dives — Shannon Entropy Graph &amp; Histogram (Desktop App)
+![MeowSec 98 Desktop App Entropy Graph](docs/images/meowsec-entropy-desktop.jpg)
+
+---
+
+## Running the Desktop App (`MeowSec 98`)
+
+```powershell
+cd ui
+npm install
+npm start                # launches the standalone Electron Desktop App
+npm run desktop:package  # packages standalone MeowSec.exe for Windows x64
+```
 
 ---
 
@@ -31,6 +56,7 @@ For one file or for a whole folder, MeowSec:
 | **Entropy** | the Shannon entropy of a file and of its blocks, in bits per byte - a high entropy proves neither an encryption nor a maliciousness |
 | **PE structure** | the headers, the sections, the imports, the exports, the resources, the TLS callbacks, the debug entries and the structural anomalies of a PE file - observations, never a verdict |
 | **File carving** | bounded native signature scanning and structural validation for JPEG, PNG, PDF, ZIP, GIF, and BMP (`carve`); scan-only by default, opt-in non-overwriting export into an explicit `--output-dir`, never extracting carved ZIPs |
+| **Live RAM inspection** | strictly read-only live host memory telemetry, running processes (PID, PPID, working set, private bytes, threads), loaded DLL modules, and committed virtual memory regions (`ram` / `--pid`) |
 | **History** | the SQLite database of the investigation history of the machine |
 
 Everything is reported as JSON on **stdout**; the diagnostic messages go to
