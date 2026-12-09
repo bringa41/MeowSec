@@ -15,14 +15,14 @@
 
 ## Interface Preview
 
-### Pastel Day Mode — Command Center
-![MeowSec 98 Pastel Day Mode](docs/images/meowsec-day-mode.png)
+### Pastel Day Mode — Command Center (Desktop App)
+![MeowSec 98 Pastel Day Mode](docs/images/meowsec-day-desktop.jpg)
 
 ### Starlight Night Mode — Command Center
 ![MeowSec 98 Starlight Night Mode](docs/images/meowsec-night-mode.png)
 
-### Live RAM Telemetry &amp; Process Memory Map (`LIVE_RAM.EXE`)
-![MeowSec 98 Live RAM Inspector](docs/images/meowsec-live-ram.png)
+### Live RAM Telemetry &amp; Process Memory Map — Starlight Night Mode (`LIVE_RAM.EXE`)
+![MeowSec 98 Live RAM Inspector](docs/images/meowsec-live-ram-night.jpg)
 
 ### Deep Dives — Shannon Entropy Graph &amp; Histogram (Desktop App)
 ![MeowSec 98 Desktop App Entropy Graph](docs/images/meowsec-entropy-desktop.jpg)
