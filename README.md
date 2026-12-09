@@ -5,6 +5,9 @@
   <p><em>Investigating suspicious files, one meow at a time.</em></p>
 </div>
 
+> [!WARNING]
+> **Under construction.** If you're here to judge unfinished code instead of appreciating the cozy pastel-goth forensics vibe, kindly close the tab. I have a life.
+
 **Digital Forensics & File Analysis** for Windows 11 — combining a strictly read-only **C++23 forensic backend** (`meowsec.exe`) with the **MeowSec 98 Desktop App** (Electron + React + TypeScript, Pastel Day Mode &amp; Starlight Night Mode, retro-98 audio &amp; click SFX, and live Windows RAM inspection).
 
 > A finding is an **indicator that requires verification**. A finding never
